@@ -6,7 +6,8 @@ def create_database():
     
     ddl_commands = """
     -- Drop existing tables 
-    DROP TABLE IF EXISTS discovers, planetary_environment, planets, stellar_photometry, discovery_facility, host_stars CASCADE;
+    DROP SCHEMA public CASCADE;
+    CREATE SCHEMA public;
 
     -- Create independent Parent tables first
     CREATE TABLE host_stars (
@@ -38,12 +39,17 @@ def create_database():
     CREATE TABLE planets (
         planet_id INT PRIMARY KEY,
         star_id INT,
+        facility_id INT,
         name TEXT,
+        discovery_method TEXT,
+        discovery_year INT,
         orbital_period NUMERIC,
         radius NUMERIC,
         mass NUMERIC,
         CONSTRAINT fk_planet_star FOREIGN KEY (star_id) REFERENCES host_stars(star_id) 
-        ON DELETE CASCADE
+        ON DELETE CASCADE,
+        CONSTRAINT fk_planet_facility FOREIGN KEY (facility_id) REFERENCES discovery_facility(facility_id) 
+        ON DELETE SET NULL
     );
 
 
@@ -55,17 +61,6 @@ def create_database():
         CONSTRAINT fk_environment_planet FOREIGN KEY (planet_id) REFERENCES planets(planet_id) 
         ON DELETE CASCADE
     );
-
-    CREATE TABLE discovers (
-        planet_id INT PRIMARY KEY,
-        facility_id INT,
-        discovery_method TEXT,
-        discovery_year INT,
-        CONSTRAINT fk_discovers_planet FOREIGN KEY (planet_id) REFERENCES planets(planet_id) 
-        ON DELETE CASCADE,
-        CONSTRAINT fk_discovers_facility FOREIGN KEY (facility_id) REFERENCES discovery_facility(facility_id) 
-        ON DELETE CASCADE
-    );
     """
     
     print("Connecting to PostgreSQL database 'exoplanet_db'")
@@ -75,7 +70,7 @@ def create_database():
     
     cur.execute(ddl_commands)
     conn.commit()
-    print("Success! All 6 tables created successfully.")
+    print("Success! All 5 tables created successfully.")
     
 
 
