@@ -11,7 +11,7 @@ def create_database():
 
     -- Create independent Parent tables first
     CREATE TABLE host_stars (
-        star_id INT PRIMARY KEY,
+        star_id SERIAL PRIMARY KEY,
         name TEXT,
         num_stars_in_system INT,
         num_planets_in_system INT,
@@ -22,7 +22,7 @@ def create_database():
     );
 
     CREATE TABLE discovery_facility (
-        facility_id INT PRIMARY KEY,
+        facility_id SERIAL PRIMARY KEY,
         facility_name TEXT
     );
 
@@ -37,7 +37,7 @@ def create_database():
     );
 
     CREATE TABLE planets (
-        planet_id INT PRIMARY KEY,
+        planet_id SERIAL PRIMARY KEY,
         star_id INT,
         facility_id INT,
         name TEXT,
@@ -51,7 +51,6 @@ def create_database():
         CONSTRAINT fk_planet_facility FOREIGN KEY (facility_id) REFERENCES discovery_facility(facility_id) 
         ON DELETE SET NULL
     );
-
 
     CREATE TABLE planetary_environment (
         planet_id INT PRIMARY KEY,

@@ -10,13 +10,7 @@ def clean_val(val, val_type):
         return None
 
 def populate_database(csv_path):
-    conn = psycopg2.connect(
-        dbname="postgres",
-        user="postgres",
-        password="sand", 
-        host="localhost",
-        port="5432"
-    )
+    conn = psycopg2.connect(dbname="exoplanet_db")
     cur = conn.cursor()
 
     # Clear out any partial data
