@@ -42,6 +42,4 @@ def compare_planets(planet_names: list[str], attributes: list[str]) -> dict:
     return {"status": "not implemented"}
 
 
-def verify_result(result: dict) -> dict:
-    """Verifies the sanity of a query result."""
-    return {"status": "not implemented"}
+

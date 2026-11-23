@@ -3,7 +3,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 from google import genai
-from tools import execute_sql, get_database_schema, compare_planets, verify_result
+from tools import execute_sql, get_database_schema, compare_planets
 
 # Load .env file if present
 if os.path.exists(".env"):
@@ -75,7 +75,7 @@ Notes:
 Use execute_sql to fetch data before answering. Do not use markdown formatting. Keep text formatting clean and readable for terminal output. Include units in your answers.
 """
 
-tools = [execute_sql, get_database_schema, compare_planets, verify_result]
+tools = [execute_sql, get_database_schema, compare_planets]
 
 def ask_agent(user_question: str) -> str:
     chat = client.chats.create(
