@@ -34,6 +34,7 @@ def execute_sql(query: str) -> dict:
 
 def get_database_schema() -> dict:
     """Returns the database schema."""
+    print("\n[Getting Database Schema]")
     conn = None
     try:
         with psycopg2.connect(dbname="exoplanet_db") as conn:
@@ -111,6 +112,7 @@ def get_database_schema() -> dict:
 
 def compare_planets(planet_names: list[str], attributes: list[str]) -> dict:
     """Compares multiple planets based on selected attributes."""
+    print(f"\n[Comparing Planets]: {planet_names} on {attributes}")
     # Map attributes to columns and units; radius and mass refer to planets
     fields = {
         "radius": ("p.radius", "Earth Radius"),
